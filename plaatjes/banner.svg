@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" role="img" aria-label="Van A tot Z met Claude. Techniek in korte zinnen.">
+<rect width="1200" height="320" rx="28" fill="#12355b"/>
+<g font-family="Verdana, Arial, sans-serif" font-weight="700">
+<rect x="60" y="80" width="150" height="160" rx="24" fill="#ffd166"/><text x="135" y="200" font-size="110" text-anchor="middle" fill="#12355b">A</text>
+<path d="M232 160h70m-22-22 22 22-22 22" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="326" y="80" width="150" height="160" rx="24" fill="#7bdcb5"/><text x="401" y="200" font-size="110" text-anchor="middle" fill="#12355b">Z</text>
+<text x="530" y="150" font-size="52" fill="#fff">Van A tot Z</text><text x="530" y="212" font-size="52" fill="#fff">met Claude</text>
+<text x="530" y="262" font-size="26" font-weight="400" fill="#fff">Techniek in korte zinnen</text></g></svg>

@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Van A tot Z met Claude</title>
+<style>
+:root{--bg:#fbf5e6;--vlak:#fffdf7;--tekst:#1d2733;--blauw:#12507f;--rand:#d9ceb2;--maat:20px}
+.donker{--bg:#17202b;--vlak:#202c3a;--tekst:#f0ead9;--blauw:#9fd0f5;--rand:#43546a}
+*{box-sizing:border-box}html{font-size:var(--maat)}
+body{margin:0;background:var(--bg);color:var(--tekst);font-family:Verdana,Arial,sans-serif;line-height:1.75;letter-spacing:.02em;word-spacing:.1em}
+.balk{position:sticky;top:0;z-index:2;background:var(--vlak);border-bottom:2px solid var(--rand);padding:.5rem 1rem;display:flex;flex-wrap:wrap;gap:.5rem}
+button{font:inherit;font-size:.85rem;padding:.35rem .8rem;border-radius:.6rem;border:2px solid var(--blauw);background:var(--vlak);color:var(--tekst);cursor:pointer}
+#lees{background:#12507f;color:#fff;font-weight:700}
+button:focus-visible,a:focus-visible{outline:4px solid #e39a00;outline-offset:2px}
+.vak{display:grid;grid-template-columns:15rem minmax(0,1fr);gap:1.5rem;max-width:62rem;margin:auto;padding:1.2rem 1rem}
+nav a{display:block;padding:.4rem .6rem;border-radius:.5rem;color:var(--tekst);text-decoration:none;font-size:.8rem;line-height:1.45}
+nav a.hier{background:var(--vlak);font-weight:700;box-shadow:inset 5px 0 var(--blauw)}
+article{display:none;background:var(--vlak);border:2px solid var(--rand);border-radius:1rem;padding:1rem 1.6rem 2rem;max-width:40rem}
+article.open{display:block}h1{font-size:1.6rem;line-height:1.3}h2{font-size:1.2rem;margin-top:2rem}h3{font-size:1.02rem}
+a{color:var(--blauw)}li{margin:.45rem 0}
+pre{white-space:pre-wrap;background:var(--bg);border-left:6px solid var(--blauw);padding:.8rem;border-radius:.4rem;font-size:.85rem;line-height:1.6}
+code{background:var(--bg);padding:.1em .3em;border-radius:.3em;overflow-wrap:anywhere}
+.nu{background:#ffe08a;color:#1d2733;border-radius:.3rem}.nu a,.nu code{color:#1d2733;background:none}
+#melding{flex-basis:100%;margin:0;font-size:.8rem}#melding:empty{display:none}
+@media(max-width:760px){.vak{grid-template-columns:1fr}article{padding:.6rem 1rem 1.5rem}nav{display:none}nav.uit{display:block}}
+@media(min-width:761px){#menuknop{display:none}}
+</style></head><body>
+<div class="balk"><button id="menuknop" aria-expanded="false">☰ Menu</button><button id="lees">🔊 Lees voor</button><button id="traag">🐢 Langzaam</button><button id="klein" aria-label="Letters kleiner">A−</button><button id="groot" aria-label="Letters groter">A+</button><button id="kleur">🌙 Donker</button><p id="melding" role="status"></p></div>
+<div class="vak"><nav aria-label="Menu"><a href="#p-readme">🏠 Begin</a>
+<a href="#p-uitleg-praten-met-claude">🙋 Zo praat je met Claude</a>
+<a href="#p-uitleg-veilig-en-gratis">🛟 Veilig en gratis blijven</a>
+<a href="#p-projecten-echo-spraakassistent">🗣️ Echo Dot als Nederlandse spraakassistent</a>
+<a href="#p-projecten-ai-gezichtje">🙂 Pratend AI-gezichtje</a>
+<a href="#p-projecten-scherm-spraakassistent">🎙️ Klein scherm als spraakassistent</a>
+<a href="#p-projecten-bruce-beeldmenu">🖼️ Bruce met grote plaatjes</a>
+<a href="#p-projecten-bruce-joystick">🕹️ Bruce met een joystick</a>
+<a href="#p-projecten-launcher-c5">🚀 Drie programma&#x27;s op één schermpje</a>
+<a href="#p-projecten-meshtastic">📡 Berichten sturen zonder internet</a>
+<a href="#p-projecten-telefoon-root">📱 Oude telefoon met Kali Linux</a>
+<a href="#p-projecten-camera-zonder-cloud">📷 Camera zonder cloud</a>
+<a href="#p-uitleg-woordenlijst">📖 Woordenlijst van A tot Z</a>
+<a href="#p-scripts-readme">🧰 Scripts</a></nav><main><article data-pagina="p-readme"><h1>Van A tot Z met Claude</h1>
+<p><strong>Techniek uitgelegd in korte zinnen.</strong><br>Voor mensen met dyslexie. En voor iedereen die lezen lastig vindt.</p>
+<p>Ik heb zelf dyslexie. Samen met Claude Code maakte ik veel dingen.<br>Hier staat wat we deden, wat werkt en wat niet lukte.</p>
+<h2>👉 Begin hier</h2>
+<ol start="1">
+<li>🔊 <strong>Liever luisteren?</strong> Open de <a href="https://korte-zinnen.github.io/van-a-tot-z-met-claude/">voorleespagina</a>. Klik daar op <strong>Lees voor</strong>.</li>
+<li>🙋 <strong>Nieuw met Claude?</strong> Lees <a href="#p-uitleg-praten-met-claude">Zo praat je met Claude</a>.</li>
+<li>📖 <strong>Moeilijk woord?</strong> Kijk in de <a href="#p-uitleg-woordenlijst">Woordenlijst van A tot Z</a>.</li>
+</ol>
+<h2>🚦 Wat betekenen de kleuren?</h2>
+<ul>
+<li>🟢 <strong>Werkt</strong></li>
+<li>🟡 <strong>Nog niet klaar</strong>, of niet alles is getest</li>
+<li>🔴 <strong>Niet gelukt</strong></li>
+</ul>
+<h2>📦 De projecten</h2>
+<ul>
+<li>🟡 🗣️ <a href="#p-projecten-echo-spraakassistent">Echo Dot als Nederlandse spraakassistent</a></li>
+<li>🟢 🙂 <a href="#p-projecten-ai-gezichtje">Pratend AI-gezichtje</a></li>
+<li>🟡 🎙️ <a href="#p-projecten-scherm-spraakassistent">Klein scherm als spraakassistent</a></li>
+<li>🟢 🖼️ <a href="#p-projecten-bruce-beeldmenu">Bruce met grote plaatjes</a></li>
+<li>🟡 🕹️ <a href="#p-projecten-bruce-joystick">Bruce met een joystick</a></li>
+<li>🟢 🚀 <a href="#p-projecten-launcher-c5">Drie programma's op één schermpje</a></li>
+<li>🟡 📡 <a href="#p-projecten-meshtastic">Berichten sturen zonder internet</a></li>
+<li>🟡 📱 <a href="#p-projecten-telefoon-root">Oude telefoon met Kali Linux</a></li>
+<li>🔴 📷 <a href="#p-projecten-camera-zonder-cloud">Camera zonder cloud</a></li>
+</ul>
+<h2>🛟 Eerst dit lezen</h2>
+<ul>
+<li><a href="#p-uitleg-veilig-en-gratis">Veilig en gratis blijven</a></li>
+<li>Doe alles met <strong>je eigen</strong> apparaten.</li>
+<li>Maak altijd eerst een <strong>back-up</strong>.</li>
+</ul>
+<h2>ℹ️ Goed om te weten</h2>
+<ul>
+<li>De tekst is geschreven met hulp van Claude Code.</li>
+<li>Dit is geen officiële pagina van Anthropic, de maker van Claude.</li>
+<li>De voorleesstem is <strong>Nathalie</strong> van <a href="https://github.com/OHF-Voice/piper1-gpl">Piper</a>. Het is een computerstem.</li>
+<li>Bijgewerkt op 22 december 2026. Prijzen en programma's kunnen veranderen.</li>
+</ul></article>
+<article data-pagina="p-uitleg-praten-met-claude"><h1>🙋 Zo praat je met Claude</h1>
+<p>Claude Code is een AI-hulp op je computer.<br>Je typt wat je wilt. Claude doet het werk en legt het uit.</p>
+<h2>👉 Zeg eerst hoe jij leest</h2>
+<p>Kopieer deze tekst en stuur hem als eerste:</p>
+<pre>Praat Nederlands met mij. Ik heb dyslexie.
+
+Gebruik korte zinnen. Geef één stap tegelijk.
+
+Doe zelf zoveel mogelijk.
+
+Moet ik iets doen? Zeg dan precies waar ik moet klikken.</pre>
+<h2>👉 Vertel daarna vier dingen</h2>
+<ol start="1">
+<li><strong>Doel.</strong> Wat wil je bereiken?</li>
+<li><strong>Wat ik heb.</strong> Welke apparaten heb je?</li>
+<li><strong>Regels.</strong> Wat mag niet? Bijvoorbeeld: "Het moet gratis zijn."</li>
+<li><strong>Klaar.</strong> Wanneer is het goed?</li>
+</ol>
+<h2>💡 Voorbeeld</h2>
+<pre>DOEL
+
+Ik wil mijn lamp met mijn stem bedienen.
+
+
+
+WAT IK HEB
+
+Home Assistant en een slimme lamp.
+
+
+
+REGELS
+
+Alles moet gratis zijn.
+
+Maak eerst een back-up.
+
+Laat mij wachtwoorden zelf invullen.
+
+
+
+KLAAR
+
+Zeg pas &quot;klaar&quot; als alles echt getest is.</pre>
+<h2>✅ Tips die goed werkten</h2>
+<ul>
+<li><strong>Stuur een foto</strong> van je scherm. Dan hoef je niets over te typen.</li>
+<li><strong>Spreek je vraag in.</strong> Foutjes in de tekst zijn niet erg.</li>
+<li><strong>Vraag om één stap.</strong> Zeg: "Te veel tekst. Geef alleen de volgende stap."</li>
+<li><strong>Zeg het als het fout gaat.</strong> Dan zoekt Claude verder.</li>
+<li><strong>Laat een geluid horen.</strong> Claude kan een geluid afspelen als het klaar is.</li>
+</ul>
+<h2>⚠️ Let op</h2>
+<ul>
+<li>Claude kan fouten maken. Vraag altijd: "Heb je het echt getest?"</li>
+<li>Zet nooit een wachtwoord of sleutel in de chat.</li>
+</ul></article>
+<article data-pagina="p-uitleg-veilig-en-gratis"><h1>🛟 Veilig en gratis blijven</h1>
+<h2>🔑 Wachtwoorden en sleutels</h2>
+<ul>
+<li>Een sleutel is een soort wachtwoord. In het Engels heet dat <strong>API key</strong> of <strong>token</strong>.</li>
+<li>Plak een sleutel <strong>nooit</strong> in een chat.</li>
+<li>Zet een sleutel <strong>nooit</strong> op GitHub.</li>
+<li>Toch gebeurd? Verwijder de sleutel en maak een nieuwe.</li>
+</ul>
+<h2>💾 Eerst een back-up</h2>
+<ul>
+<li>Maak een back-up <strong>voor</strong> je iets verandert.</li>
+<li>Schrijf op hoe je alles terugzet.</li>
+<li>Bewaar de back-up ook op een ander apparaat.</li>
+</ul>
+<h2>💶 Gratis is niet altijd gratis</h2>
+<ul>
+<li>Kijk of er een <strong>betaalkaart</strong> nodig is. Zo ja, stop.</li>
+<li>Klik niet op <strong>Set up billing</strong>. Dat betekent: betalen instellen.</li>
+<li>Gratis diensten hebben vaak een <strong>limiet</strong>. Dat is een maximum per dag.</li>
+<li>Iets kan later geld gaan kosten. Dat gebeurde ons met Mistral.</li>
+</ul>
+<h2>🕵️ Waar gaan je gegevens heen?</h2>
+<p>Vraag bij elke dienst:</p>
+<ol start="1">
+<li>Gaat mijn <strong>stem</strong> naar internet?</li>
+<li>Gaat mijn <strong>tekst</strong> naar internet?</li>
+<li>Hoe lang wordt het <strong>bewaard</strong>?</li>
+</ol>
+<h2>⚖️ Alleen je eigen spullen</h2>
+<p>Sommige programma's hier kunnen draadloze signalen testen.<br>Gebruik ze alleen op apparaten die <strong>van jou</strong> zijn, of als je <strong>toestemming</strong> hebt.<br>Anders kan het strafbaar zijn.</p></article>
+<article data-pagina="p-projecten-echo-spraakassistent"><h1>🗣️ Echo Dot als Nederlandse spraakassistent</h1>
+<p>🟡 <strong>Nog niet klaar.</strong> Lampen, weer en vragen werken. Nieuws nog niet.</p>
+<h2>Wat doet het?</h2>
+<p>Je zegt: "Hey Jarvis, doe lamp 1 uit."<br>De lamp gaat uit. De speaker praat terug in het Nederlands.</p>
+<h2>Wat heb je nodig?</h2>
+<ul>
+<li>Een <strong>Echo Dot 5</strong> waar <a href="https://github.com/HuskerMinion/techo5-dot">TECHO5</a> al op staat</li>
+<li>Een <strong>Raspberry Pi 5</strong> met Home Assistant</li>
+<li>Slimme lampen of stekkers die al in Home Assistant zitten</li>
+</ul>
+<p>De Echo zelf ombouwen staat hier <strong>niet</strong> in. Lees daarvoor de pagina van TECHO5.</p>
+<h2>Hoe werkt het?</h2>
+<ol start="1">
+<li>👂 De Echo hoort het wekwoord.</li>
+<li>✍️ <strong>Whisper</strong> maakt tekst van je stem. Dat gebeurt thuis.</li>
+<li>💡 <strong>Home Assistant</strong> voert gewone opdrachten zelf uit.</li>
+<li>🧠 Snapt hij het niet? Dan helpt <strong>Google Gemini</strong>.</li>
+<li>🔊 <strong>Piper</strong> spreekt het antwoord uit. Dat gebeurt thuis.</li>
+</ol>
+<h2>👉 Stap voor stap</h2>
+<p>Knoppen kunnen bij jou iets anders heten.</p>
+<h3>Stap 1: maak een back-up</h3>
+<ol start="1">
+<li>Open <strong>Home Assistant</strong>.</li>
+<li>Klik op <strong>Instellingen</strong>.</li>
+<li>Klik op <strong>Systeem</strong>, en dan op <strong>Back-ups</strong>.</li>
+<li>Maak een back-up.</li>
+</ol>
+<h3>Stap 2: zet spraak op Nederlands</h3>
+<ol start="1">
+<li>Installeer de apps <strong>Whisper</strong> en <strong>Piper</strong>.</li>
+<li>Zet bij Whisper de taal op <strong>nl</strong>.</li>
+<li>Laat het model op <strong>auto</strong> staan.</li>
+<li>Klik op <strong>Instellingen</strong> en dan op <strong>Spraakassistenten</strong>.</li>
+<li>Kies Nederlands, Whisper en een Nederlandse Piper-stem.</li>
+</ol>
+<h3>Stap 3: geef lampen een makkelijke naam</h3>
+<ul>
+<li>Nummers werken goed: <strong>lamp 1</strong>, <strong>lamp 2</strong>, <strong>lamp 3</strong>.</li>
+<li>Voeg ook andere namen toe, zoals <strong>bureaulamp</strong>.</li>
+<li>Hangt er een lamp aan een slimme stekker? Maak er een lamp van met de helper <strong>Schakelaar als ander apparaat</strong>. In het Engels: <strong>Switch as X</strong>.</li>
+<li>Zet spraak <strong>uit</strong> voor stekkers die nooit uit mogen, zoals de koelkast.</li>
+</ul>
+<h3>Stap 4: voeg Google Gemini toe</h3>
+<ol start="1">
+<li>Ga naar <a href="https://aistudio.google.com/apikey">Google AI Studio</a>.</li>
+<li>Maak een <strong>API key</strong>. Vul <strong>geen</strong> betaalkaart in.</li>
+<li>Voeg in Home Assistant de integratie <strong>Google Gemini</strong> toe.</li>
+<li>Plak daar je sleutel.</li>
+<li>Kies Gemini bij je spraakassistent.</li>
+<li>Zet aan dat Home Assistant opdrachten <strong>eerst zelf</strong> probeert.</li>
+</ol>
+<h3>Stap 5: laat hem dingen opzoeken</h3>
+<ol start="1">
+<li>Klik op <strong>Instellingen</strong> en dan op <strong>Marketplace</strong>.</li>
+<li>Zoek <strong>llm_intents</strong>. Hij heet daar <strong>Tools for Assist</strong>.</li>
+<li>Klik op <strong>Installeren</strong>. Deze extra is van een andere maker.</li>
+<li>Vink aan: <strong>Wikipedia</strong>, <strong>Weather Forecast</strong> en <strong>Basic Utilities</strong>.</li>
+<li>Laat <strong>Web Search Provider</strong> leeg.</li>
+<li>Zet deze hulpmiddelen ook aan in de opties van Gemini.</li>
+</ol>
+<h2>📝 Goede instructie voor de AI</h2>
+<pre>Antwoord altijd in het Nederlands, in 1 tot 3 korte zinnen.
+
+Gebruik geen opsommingen of links.
+
+De spraakherkenning maakt fouten. Bedenk wat ik waarschijnlijk bedoel.
+
+Controleer na elke bediening de echte stand.
+
+Zeg alleen dat iets gelukt is als de stand klopt.
+
+Zoek weer, nieuws en feiten op met een hulpmiddel.
+
+Kun je iets niet opzoeken? Zeg dat dan. Verzin nooit iets.</pre>
+<h2>🔧 Problemen die we vonden</h2>
+<ul>
+<li><strong>Hij verstond me slecht.</strong> De Echo stopte misschien te vroeg met luisteren. We zetten <strong>End of speech pause</strong> op 1 seconde en kozen <strong>All microphones</strong>. Daarna ging het beter.</li>
+<li><strong>Hij maakte er Engels van.</strong> "Doe de" werd "Do the". Gemini begrijpt dat toch.</li>
+<li><strong>De AI verzon nieuws.</strong> Met de instructie hierboven zei hij bij onze test eerlijk dat hij het niet kon opzoeken.</li>
+<li><strong>Een lamp zonder stroom leek aan te gaan.</strong> Home Assistant zegt dan soms toch "Aangezet". Dit is nog niet opgelost.</li>
+<li><strong>Mistral was niet meer gratis.</strong> Daarom kozen we Gemini.</li>
+<li><strong>HACS werkt niet meer</strong> vanaf Home Assistant 2026.11. Gebruik de <strong>Marketplace</strong>.</li>
+</ul>
+<h2>🕵️ Wat gaat naar internet?</h2>
+<ul>
+<li>Je <strong>stem</strong>: blijft thuis.</li>
+<li><strong>Gewone opdrachten</strong>: Home Assistant zelf heeft er geen internet voor nodig. Sommige lampen, zoals die van Tuya en LSC, werken wel via internet.</li>
+<li><strong>Andere vragen</strong>: de tekst gaat naar Google, met namen en standen van je lampen. Google bewaart dit 55 dagen.</li>
+<li><strong>Weer en Wikipedia</strong>: je zoekvraag gaat naar die dienst.</li>
+</ul>
+<h2>⏳ Dit moet nog</h2>
+<ul>
+<li>Nieuws opzoeken met een eigen zoekmachine</li>
+<li>Timer en muziek testen</li>
+<li>Testen of alles terugkomt na een herstart</li>
+<li>Een eigen wekwoord</li>
+</ul>
+<h2>🧰 Scripts</h2>
+<p>In de map <code>scripts</code> staan drie kleine hulpjes. Lees <a href="#p-scripts-readme">de uitleg</a>.</p></article>
+<article data-pagina="p-projecten-ai-gezichtje"><h1>🙂 Pratend AI-gezichtje</h1>
+<p>🟢 <strong>Werkt.</strong></p>
+<h2>Wat doet het?</h2>
+<p>Een klein scherm toont een gezichtje.<br>Je zegt "Hey Jarvis" en stelt een vraag.<br>Het gezichtje praat terug in het Nederlands.</p>
+<h2>Wat heb je nodig?</h2>
+<ul>
+<li>Een <strong>Waveshare ESP32-C5 Touch LCD 2.8</strong></li>
+<li>Een <strong>Raspberry Pi</strong></li>
+<li>Een gratis sleutel van <a href="https://console.groq.com">Groq</a></li>
+</ul>
+<h2>Hoe werkt het?</h2>
+<ol start="1">
+<li>👂 Het scherm stuurt geluid naar de Pi.</li>
+<li>🔑 De Pi luistert naar het wekwoord.</li>
+<li>✍️ Groq maakt tekst van je stem.</li>
+<li>🧠 Een AI-model bij Groq bedenkt het antwoord.</li>
+<li>🔊 Piper op de Pi spreekt het uit.</li>
+</ol>
+<p>Een antwoord duurde ongeveer <strong>3,5 seconde</strong>.</p>
+<h2>💡 Wat we leerden</h2>
+<ul>
+<li>We begonnen met Mistral. Dat was niet meer gratis.</li>
+<li>De Pi viel soms weg van de wifi. <strong>Wifi-slaapstand uitzetten</strong> hielp.</li>
+<li>Het weer komt van <a href="https://open-meteo.com">Open-Meteo</a>. Daar is geen sleutel voor nodig.</li>
+</ul>
+<h2>🕵️ Let op</h2>
+<p>Hier gaat je <strong>stem</strong> wel naar internet, naar Groq.</p></article>
+<article data-pagina="p-projecten-scherm-spraakassistent"><h1>🎙️ Klein scherm als spraakassistent</h1>
+<p>🟡 <strong>Hij staat erop en zit in Home Assistant.</strong> Praten is nog niet goed getest.</p>
+<h2>Wat doet het?</h2>
+<p>Een klein aanraakscherm wordt een microfoon voor Home Assistant.</p>
+<h2>Wat heb je nodig?</h2>
+<ul>
+<li>Een <strong>Freenove FNK0104</strong> met ESP32-S3</li>
+<li>Home Assistant</li>
+<li>Het project <a href="https://github.com/ragio579/cyd-voice">cyd-voice</a></li>
+</ul>
+<h2>Wat we deden</h2>
+<ol start="1">
+<li>Het project gedownload.</li>
+<li>Wifi en sleutels ingevuld in een apart bestand.</li>
+<li>De firmware gemaakt met <strong>ESPHome</strong>.</li>
+<li>Het scherm geflasht.</li>
+<li>Het scherm toegevoegd in Home Assistant.</li>
+</ol>
+<h2>🔧 Probleem en oplossing</h2>
+<p>De code werkte niet met de nieuwe ESPHome.<br>Bij een keuzelijst moest <code>.state</code> worden vervangen door <code>.current_option().str()</code>.</p>
+<h2>⏳ Dit moet nog</h2>
+<ul>
+<li>Praten testen</li>
+<li>Italiaanse teksten vertalen naar het Nederlands</li>
+</ul></article>
+<article data-pagina="p-projecten-bruce-beeldmenu"><h1>🖼️ Bruce met grote plaatjes</h1>
+<p>🟢 <strong>Werkte op het scherm.</strong> Een deel van de tekst is nog Engels.</p>
+<h2>Waarom?</h2>
+<p><a href="https://github.com/pr3y/Bruce">Bruce</a> is een programma voor kleine ESP32-schermpjes.<br>Het menu heeft veel Engelse tekst. Dat leest lastig.<br>Dus maakten we een menu met <strong>meer plaatje dan tekst</strong>.</p>
+<h2>Wat is er anders?</h2>
+<ul>
+<li>Eén <strong>groot plaatje</strong> per keuze</li>
+<li>De naam staat klein in de hoek</li>
+<li>Elk plaatje is <strong>anders</strong>, zodat je het zo herkent</li>
+<li><strong>Dikke lijnen</strong>, want dunne lijnen zag je slecht</li>
+<li>De menu's zijn <strong>Nederlands</strong></li>
+</ul>
+<h2>Voorbeelden van plaatjes</h2>
+<ul>
+<li>🔍 vergrootglas: zoeken</li>
+<li>🔌 stekker: verbinden</li>
+<li>🗑️ prullenbak: weghalen</li>
+<li>✏️ potlood: naam veranderen</li>
+<li>🔒 slot: wachtwoord</li>
+</ul>
+<h2>💡 Wat we leerden</h2>
+<ul>
+<li>De eerste plaatjes waren te klein. <strong>Groter was beter.</strong></li>
+<li>Vertaal je een menu? Dan moet het plaatje ook het nieuwe woord kennen.</li>
+<li>Laat technische namen staan, zoals <strong>BLE</strong> en <strong>RFID</strong>.</li>
+</ul>
+<h2>⏳ Dit moet nog</h2>
+<p>De diepere teksten vertalen. Dat zijn er nog heel veel.</p>
+<h2>⚖️ Let op</h2>
+<p>Gebruik Bruce alleen op je <strong>eigen</strong> apparaten.<br>Bruce heeft de licentie AGPL-3.0. Deel je een aangepaste versie? Dan moet je ook de code delen.</p></article>
+<article data-pagina="p-projecten-bruce-joystick"><h1>🕹️ Bruce met een joystick</h1>
+<p>🟡 <strong>De firmware staat erop.</strong> Nog niet alles is getest.</p>
+<h2>Wat is het?</h2>
+<p>Een zelfgebouwd apparaatje met een klein scherm en een joystick.</p>
+<h2>Wat heb je nodig?</h2>
+<ul>
+<li>Een <strong>ESP32-S3</strong>-bordje</li>
+<li>Een <strong>ST7789</strong>-scherm van 1,54 inch</li>
+<li>Een kleine <strong>joystick</strong></li>
+</ul>
+<h2>👉 Flashen lukte zo</h2>
+<ol start="1">
+<li>Houd de knop <strong>BOOT</strong> ingedrukt.</li>
+<li>Start het flashen op de computer.</li>
+<li>Laat <strong>BOOT</strong> na ongeveer 10 seconden los.</li>
+</ol>
+<h2>💡 Wat we leerden</h2>
+<ul>
+<li>Controleer eerst je draden. Een scherm leek kapot, maar de draden zaten verkeerd.</li>
+<li>Het bouwen duurde de eerste keer ongeveer <strong>23 minuten</strong>.</li>
+<li>Geef het bouwen <strong>lage voorrang</strong>. Dan loopt je laptop niet vast.</li>
+</ul>
+<pre>nice -n 19 ionice -c3 pio run</pre></article>
+<article data-pagina="p-projecten-launcher-c5"><h1>🚀 Drie programma's op één schermpje</h1>
+<p>🟢 <strong>Werkte.</strong> Later is het scherm gewist voor het AI-gezichtje.</p>
+<h2>Wat is het?</h2>
+<p>Een startmenu op een <strong>Waveshare ESP32-C5 Touch LCD 2.8</strong>.<br>Je kiest zelf welk programma start:</p>
+<ul>
+<li><a href="https://github.com/bmorcelli/Launcher">Launcher</a>: het startmenu</li>
+<li><a href="https://github.com/pr3y/Bruce">Bruce</a></li>
+<li><a href="https://github.com/justcallmekoko/ESP32Marauder">Marauder</a></li>
+</ul>
+<h2>👉 De goede volgorde</h2>
+<ol start="1">
+<li>Maak een <strong>back-up</strong> van de originele firmware.</li>
+<li>Zet <strong>Launcher</strong> erop.</li>
+<li>Zet <strong>Marauder</strong> erop.</li>
+<li>Zet als laatste <strong>Bruce</strong> erop. Bruce pakt alle ruimte die over is.</li>
+</ol>
+<h2>🔧 Problemen en oplossingen</h2>
+<ul>
+<li><strong>De back-up liep vast.</strong> In kleine stukjes lezen werkte wel.</li>
+<li><strong>Het scherm bleef donker.</strong> Een chip op het bord moest langzamer worden aangestuurd.</li>
+<li><strong>Marauder gaf een leeg scherm.</strong> De code controleert nu of het scherm echt aan staat.</li>
+</ul>
+<h2>⚖️ Let op</h2>
+<p>Gebruik dit alleen op je <strong>eigen</strong> netwerk en apparaten.</p></article>
+<article data-pagina="p-projecten-meshtastic"><h1>📡 Berichten sturen zonder internet</h1>
+<p>🟡 <strong>Beide apparaten werken.</strong> Een paar extra's zijn nog niet getest.</p>
+<h2>Wat is het?</h2>
+<p><a href="https://meshtastic.org">Meshtastic</a> stuurt korte berichten via radio.<br>Je hebt geen internet en geen simkaart nodig.</p>
+<h2>Welke apparaten?</h2>
+<ul>
+<li>🟢 <strong>Heltec Wireless Tracker V1.2</strong></li>
+<li>🟡 <strong>Heltec V4</strong>, met een eigen scherm en draaiknop</li>
+</ul>
+<h2>👉 Zo ging het flashen</h2>
+<ol start="1">
+<li>Kies de firmware voor <strong>precies jouw</strong> apparaat.</li>
+<li>Wis het apparaat eerst helemaal.</li>
+<li>Zet de nieuwe firmware erop.</li>
+<li>Koppel je telefoon met de Meshtastic-app.</li>
+</ol>
+<h2>🔧 Problemen en oplossingen</h2>
+<ul>
+<li><strong>De Tracker wilde niet flashen.</strong> Houd <strong>USER</strong> ingedrukt en tik op <strong>RST</strong>.</li>
+<li><strong>De Heltec V4 startte niet.</strong> Helemaal wissen en opnieuw flashen hielp.</li>
+<li><strong>Bluetooth werkte niet.</strong> De app opnieuw installeren hielp.</li>
+<li><strong>De computer zag het bord niet.</strong> Een andere USB-poort hielp.</li>
+</ul>
+<h2>🎨 De eigen versie</h2>
+<ul>
+<li>Nederlandse teksten</li>
+<li>Groot los scherm</li>
+<li>Draaiknop om te bladeren</li>
+<li>Lampjes voor berichten, bereik en batterij</li>
+</ul>
+<h2>⏳ Dit moet nog</h2>
+<p>De lampjes en de temperatuurmeter testen.</p></article>
+<article data-pagina="p-projecten-telefoon-root"><h1>📱 Oude telefoon met Kali Linux</h1>
+<p>🟡 <strong>De telefoon is geroot.</strong> Kali Linux was nog aan het downloaden.</p>
+<h2>Wat is het?</h2>
+<p>Een <strong>Samsung Galaxy A52 4G</strong> met LineageOS.<br>Daar kwam <strong>Magisk</strong> op. Dan ben je zelf de baas over je telefoon.<br>Daarna kwamen de apps van <strong>NetHunter</strong>.</p>
+<h2>⚠️ Lees dit eerst</h2>
+<ul>
+<li>Rooten kan je telefoon <strong>kapotmaken</strong>.</li>
+<li>Bank-apps kunnen stoppen met werken.</li>
+<li>Maak eerst een <strong>back-up</strong> van je foto's en van het bestand <code>boot.img</code>.</li>
+</ul>
+<h2>💡 Wat we leerden</h2>
+<ul>
+<li><strong>Magisk vroeg niets.</strong> Geef een app zelf toegang via <strong>Magisk</strong>, <strong>Superuser</strong> en dan de <strong>+</strong>.</li>
+<li>Na een update van LineageOS is root <strong>weg</strong>. Dan moet het opnieuw.</li>
+<li>Voor deze telefoon vonden we geen speciale NetHunter-kernel. Daarom werken niet alle functies.</li>
+</ul>
+<h2>⚖️ Let op</h2>
+<p>Test alleen je <strong>eigen</strong> apparaten.</p></article>
+<article data-pagina="p-projecten-camera-zonder-cloud"><h1>📷 Camera zonder cloud</h1>
+<p>🔴 <strong>Niet gelukt.</strong> Misschien later wel.</p>
+<h2>Wat wilden we?</h2>
+<p>Een CloudEdge-camera bekijken <strong>zonder</strong> de app en <strong>zonder</strong> internet.</p>
+<h2>Wat vonden we?</h2>
+<ul>
+<li>De camera heeft geen open deur in het netwerk. Hij werkt alleen met de cloud.</li>
+<li>We keken naar <a href="https://github.com/themactep/thingino-firmware">Thingino</a>. Dat is gratis firmware voor camera's.</li>
+<li>Deze camera wordt daar nog <strong>niet</strong> ondersteund. De wifi-chip is het probleem.</li>
+</ul>
+<h2>💡 Tip</h2>
+<p>Koop je een nieuwe camera? Kijk dan <strong>eerst</strong> of hij werkt zonder cloud.<br>Zoek op het woord <strong>RTSP</strong> of <strong>ONVIF</strong>.</p></article>
+<article data-pagina="p-uitleg-woordenlijst"><h1>📖 Woordenlijst van A tot Z</h1>
+<ul>
+<li><strong>AI</strong>: een computer die taal begrijpt en antwoord geeft.</li>
+<li><strong>Back-up</strong>: een kopie voor als het misgaat.</li>
+<li><strong>Cloud</strong>: computers van een bedrijf, op internet.</li>
+<li><strong>Dashboard</strong>: een scherm met al je knoppen.</li>
+<li><strong>Entiteit</strong>: één ding in Home Assistant, zoals een lamp.</li>
+<li><strong>ESP32</strong>: een klein, goedkoop computertje met wifi.</li>
+<li><strong>Firmware</strong>: het programma dat in een apparaat zit.</li>
+<li><strong>Flashen</strong>: nieuwe firmware op een apparaat zetten.</li>
+<li><strong>GitHub</strong>: een website waar mensen projecten delen.</li>
+<li><strong>Home Assistant</strong>: een programma om je huis slim te maken.</li>
+<li><strong>Integratie</strong>: een koppeling met een apparaat of dienst.</li>
+<li><strong>Joystick</strong>: een klein stuurknuppeltje.</li>
+<li><strong>Kali Linux</strong>: een Linux met programma's om beveiliging te testen.</li>
+<li><strong>Limiet</strong>: het maximum dat je mag gebruiken.</li>
+<li><strong>Lokaal</strong>: het gebeurt thuis, niet op internet.</li>
+<li><strong>Meshtastic</strong>: berichten sturen via radio, zonder internet.</li>
+<li><strong>Netwerk</strong>: al je apparaten die met elkaar praten.</li>
+<li><strong>Open source</strong>: iedereen mag de code bekijken.</li>
+<li><strong>Pi</strong>: korte naam voor Raspberry Pi, een kleine computer.</li>
+<li><strong>QR-code</strong>: een plaatje dat je scant met je telefoon.</li>
+<li><strong>Rooten</strong>: de baas worden over je eigen telefoon.</li>
+<li><strong>Sleutel</strong>: een geheim wachtwoord voor een programma.</li>
+<li><strong>Token</strong>: een ander woord voor sleutel.</li>
+<li><strong>USB</strong>: de kabel tussen apparaat en computer.</li>
+<li><strong>Versie</strong>: het nummer van een programma.</li>
+<li><strong>Wekwoord</strong>: het woord waarmee je een speaker wakker maakt.</li>
+<li><strong>X op een venster</strong>: daarmee sluit je het.</li>
+<li><strong>YAML</strong>: een bestand met instellingen.</li>
+<li><strong>Zoekmachine</strong>: een programma dat het internet doorzoekt.</li>
+</ul></article>
+<article data-pagina="p-scripts-readme"><h1>🧰 Scripts</h1>
+<p>Deze hulpjes werken op Linux. Ze praten alleen met je eigen Home Assistant.</p>
+<h2>👉 Eén keer klaarzetten</h2>
+<ol start="1">
+<li>Open een <strong>terminal</strong> in deze map.</li>
+<li>Typ dit en druk op <strong>Enter</strong>:</li>
+</ol>
+<pre>sudo apt install python3-websocket zenity curl</pre>
+<ol start="3">
+<li>Vul het adres van jouw Home Assistant in:</li>
+</ol>
+<pre>export HA_HOST=homeassistant.local:8123</pre>
+<ol start="4">
+<li>Maak in Home Assistant een sleutel. Klik op <strong>je naam</strong>, dan op <strong>Beveiliging</strong>. Kies onderaan <strong>Token aanmaken</strong>.</li>
+<li>Start het venster en plak je sleutel:</li>
+</ol>
+<pre>./vraag_sleutel.sh</pre>
+<h2>Wat doet elk script?</h2>
+<ul>
+<li><strong>lampen.py</strong>: laat je lampen en schakelaars zien. Verandert niets.</li>
+<li><strong>luister.py</strong>: laat zien wat je speaker verstaat.</li>
+</ul>
+<p>Zo start je er een:</p>
+<pre>python3 lampen.py</pre>
+<h2>🔑 Waar staat mijn sleutel?</h2>
+<p>In <code>~/.config/echo-assistent/ha_token</code>. Dat is <strong>buiten</strong> deze map.<br>Zo komt hij niet per ongeluk op GitHub.</p></article></main></div>
+<script>
+const $=i=>document.getElementById(i),root=document.documentElement,nav=document.querySelector("nav");
+const tijden={"p-readme": [0.0, 2.79, 10.21, 18.66, 20.74, 26.33, 30.2, 34.67, 37.21, 38.67, 41.91, 43.64, 45.81, 49.24, 51.56, 54.39, 57.08, 59.48, 62.39, 65.29, 68.06, 70.2, 72.4, 75.04, 77.82, 80.39, 83.3, 87.0, 91.77, 96.88], "p-uitleg-praten-met-claude": [0.0, 2.6, 10.11, 12.81, 16.46, 29.92, 32.96, 35.93, 39.45, 45.22, 48.18, 50.28, 68.98, 71.34, 76.17, 80.84, 87.36, 91.71, 96.89, 98.63, 103.82], "p-uitleg-veilig-en-gratis": [0.0, 2.93, 5.71, 11.61, 14.34, 17.1, 21.37, 23.58, 26.45, 29.19, 32.4, 35.79, 40.3, 45.41, 50.31, 55.31, 58.0, 60.35, 62.98, 65.63, 67.83, 70.33], "p-projecten-echo-spraakassistent": [0.0, 3.7, 9.64, 11.62, 19.93, 22.15, 25.81, 29.15, 33.23, 39.31, 41.24, 43.68, 48.03, 51.81, 55.79, 60.12, 62.28, 65.26, 68.29, 70.68, 72.84, 75.97, 77.8, 81.46, 84.52, 87.58, 90.3, 94.02, 98.17, 101.68, 106.0, 109.62, 118.52, 123.07, 126.75, 129.55, 133.92, 137.93, 139.99, 142.89, 147.11, 150.56, 153.96, 158.59, 163.58, 168.69, 171.47, 175.1, 178.07, 204.11, 206.54, 218.11, 223.79, 230.83, 238.74, 243.33, 250.12, 252.77, 255.33, 265.48, 273.89, 278.27, 280.22, 283.29, 285.52, 288.78, 290.85, 292.76], "p-projecten-ai-gezichtje": [0.0, 2.62, 4.08, 6.01, 14.19, 16.41, 21.38, 23.45, 26.01, 27.93, 30.86, 33.77, 36.23, 39.58, 42.28, 46.01, 48.07, 52.32, 57.71, 62.91, 64.68], "p-projecten-scherm-spraakassistent": [0.0, 3.14, 8.83, 10.77, 14.89, 17.1, 21.54, 23.51, 25.89, 27.96, 30.24, 34.32, 37.3, 39.31, 42.42, 45.15, 53.81, 55.76, 57.53], "p-projecten-bruce-beeldmenu": [0.0, 3.01, 7.67, 9.45, 21.66, 24.02, 26.6, 29.17, 32.81, 36.23, 38.7, 41.51, 43.89, 46.25, 48.71, 51.22, 53.49, 55.58, 60.13, 64.7, 68.47, 70.4, 74.76, 76.48], "p-projecten-bruce-joystick": [0.0, 2.73, 7.09, 9.06, 13.32, 15.52, 18.61, 24.11, 26.25, 28.58, 31.01, 33.82, 37.36, 39.43, 45.42, 49.54, 54.32], "p-projecten-launcher-c5": [0.0, 3.14, 7.74, 9.71, 18.4, 21.01, 22.47, 24.14, 26.55, 29.76, 31.93, 34.05, 39.44, 42.27, 47.01, 52.55, 58.45, 60.18], "p-projecten-meshtastic": [0.0, 3.18, 8.22, 10.19, 16.76, 19.08, 22.2, 26.12, 28.41, 31.69, 34.33, 36.82, 39.81, 42.68, 48.01, 53.58, 58.18, 63.16, 65.31, 67.44, 69.44, 71.87, 75.29, 77.26], "p-projecten-telefoon-root": [0.0, 3.14, 8.05, 10.01, 21.83, 24.16, 27.05, 29.78, 34.26, 36.36, 43.14, 48.29, 54.7, 56.46], "p-projecten-camera-zonder-cloud": [0.0, 2.49, 5.84, 7.85, 12.24, 14.22, 19.61, 24.61, 29.94, 31.53], "p-uitleg-woordenlijst": [0.0, 2.94, 7.09, 10.21, 13.96, 17.24, 21.62, 26.64, 30.47, 34.12, 37.9, 42.04, 45.98, 49.13, 53.59, 56.8, 60.57, 65.07, 68.92, 72.4, 76.69, 80.53, 84.07, 87.69, 90.71, 94.69, 97.64, 101.59, 104.83, 107.89], "p-scripts-readme": [0.0, 1.9, 7.72, 10.18, 12.93, 15.39, 20.41, 23.72, 28.7, 36.24, 39.26, 44.25, 46.65, 52.25, 56.27, 58.3, 63.24, 65.79]};
+let maat=20,delen=[],open,traag=false;const geluid=new Audio();geluid.preload="none";
+function wis(){document.querySelectorAll(".nu").forEach(e=>e.classList.remove("nu"))}
+function knop(){$("lees").textContent=geluid.paused?"🔊 Lees voor":"⏸ Pauze"}
+function toon(){geluid.pause();wis();$("melding").textContent="";const id=location.hash.slice(1);const a=[...document.querySelectorAll("article")];open=a.find(x=>x.dataset.pagina===id)||a[0];
+a.forEach(x=>x.classList.toggle("open",x===open));nav.querySelectorAll("a").forEach(l=>l.classList.toggle("hier",l.getAttribute("href")==="#"+open.dataset.pagina));
+delen=[...open.querySelectorAll("h1,h2,h3,p,li,pre")];geluid.src="geluid/"+open.dataset.pagina+".mp3";knop();
+nav.classList.remove("uit");$("menuknop").setAttribute("aria-expanded","false");scrollTo(0,0)}
+$("lees").onclick=()=>{if(!geluid.paused){geluid.pause();return}$("melding").textContent="";geluid.playbackRate=traag?.8:1;
+geluid.play().catch(e=>{if(e.name!=="AbortError")$("melding").textContent="Het geluid start niet. Staat de map geluid naast index.html?"})};
+$("traag").onclick=()=>{traag=!traag;geluid.playbackRate=traag?.8:1;$("traag").textContent=traag?"🐇 Gewoon":"🐢 Langzaam"};
+geluid.onplay=geluid.onpause=knop;geluid.onended=()=>{wis();knop()};
+geluid.ontimeupdate=()=>{const t=tijden[open.dataset.pagina]||[];let i=-1;while(i+1<t.length&&t[i+1]<=geluid.currentTime+.05)i++;
+const e=delen[i];if(geluid.paused||!e||e.classList.contains("nu"))return;wis();e.classList.add("nu");e.scrollIntoView({block:"center"})};
+$("groot").onclick=()=>root.style.setProperty("--maat",(maat=Math.min(34,maat+2))+"px");
+$("klein").onclick=()=>root.style.setProperty("--maat",(maat=Math.max(16,maat-2))+"px");
+$("kleur").onclick=()=>{$("kleur").textContent=root.classList.toggle("donker")?"☀️ Licht":"🌙 Donker"};
+$("menuknop").onclick=()=>$("menuknop").setAttribute("aria-expanded",nav.classList.toggle("uit"));
+addEventListener("hashchange",toon);toon();
+</script></body></html>

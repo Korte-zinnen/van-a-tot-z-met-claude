@@ -1,0 +1,31 @@
+# 📖 Woordenlijst van A tot Z
+
+- **AI**: een computer die taal begrijpt en antwoord geeft.
+- **Back-up**: een kopie voor als het misgaat.
+- **Cloud**: computers van een bedrijf, op internet.
+- **Dashboard**: een scherm met al je knoppen.
+- **Entiteit**: één ding in Home Assistant, zoals een lamp.
+- **ESP32**: een klein, goedkoop computertje met wifi.
+- **Firmware**: het programma dat in een apparaat zit.
+- **Flashen**: nieuwe firmware op een apparaat zetten.
+- **GitHub**: een website waar mensen projecten delen.
+- **Home Assistant**: een programma om je huis slim te maken.
+- **Integratie**: een koppeling met een apparaat of dienst.
+- **Joystick**: een klein stuurknuppeltje.
+- **Kali Linux**: een Linux met programma's om beveiliging te testen.
+- **Limiet**: het maximum dat je mag gebruiken.
+- **Lokaal**: het gebeurt thuis, niet op internet.
+- **Meshtastic**: berichten sturen via radio, zonder internet.
+- **Netwerk**: al je apparaten die met elkaar praten.
+- **Open source**: iedereen mag de code bekijken.
+- **Pi**: korte naam voor Raspberry Pi, een kleine computer.
+- **QR-code**: een plaatje dat je scant met je telefoon.
+- **Rooten**: de baas worden over je eigen telefoon.
+- **Sleutel**: een geheim wachtwoord voor een programma.
+- **Token**: een ander woord voor sleutel.
+- **USB**: de kabel tussen apparaat en computer.
+- **Versie**: het nummer van een programma.
+- **Wekwoord**: het woord waarmee je een speaker wakker maakt.
+- **X op een venster**: daarmee sluit je het.
+- **YAML**: een bestand met instellingen.
+- **Zoekmachine**: een programma dat het internet doorzoekt.

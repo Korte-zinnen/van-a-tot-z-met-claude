@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Van A tot Z met Claude</title>
+<style>
+:root{--bg:#fbf5e6;--vlak:#fffdf7;--tekst:#1d2733;--blauw:#12507f;--rand:#d9ceb2;--maat:20px}
+.donker{--bg:#17202b;--vlak:#202c3a;--tekst:#f0ead9;--blauw:#9fd0f5;--rand:#43546a}
+*{box-sizing:border-box}html{font-size:var(--maat)}
+body{margin:0;background:var(--bg);color:var(--tekst);font-family:Verdana,Arial,sans-serif;line-height:1.75;letter-spacing:.02em;word-spacing:.1em}
+.balk{position:sticky;top:0;z-index:2;background:var(--vlak);border-bottom:2px solid var(--rand);padding:.5rem 1rem;display:flex;flex-wrap:wrap;gap:.5rem}
+button{font:inherit;font-size:.85rem;padding:.35rem .8rem;border-radius:.6rem;border:2px solid var(--blauw);background:var(--vlak);color:var(--tekst);cursor:pointer}
+#lees{background:#12507f;color:#fff;font-weight:700}
+button:focus-visible,a:focus-visible{outline:4px solid #e39a00;outline-offset:2px}
+.vak{display:grid;grid-template-columns:15rem minmax(0,1fr);gap:1.5rem;max-width:62rem;margin:auto;padding:1.2rem 1rem}
+nav a{display:block;padding:.4rem .6rem;border-radius:.5rem;color:var(--tekst);text-decoration:none;font-size:.8rem;line-height:1.45}
+nav a.hier{background:var(--vlak);font-weight:700;box-shadow:inset 5px 0 var(--blauw)}
+article{display:none;background:var(--vlak);border:2px solid var(--rand);border-radius:1rem;padding:1rem 1.6rem 2rem;max-width:40rem}
+article.open{display:block}h1{font-size:1.6rem;line-height:1.3}h2{font-size:1.2rem;margin-top:2rem}h3{font-size:1.02rem}
+a{color:var(--blauw)}li{margin:.45rem 0}
+pre{white-space:pre-wrap;background:var(--bg);border-left:6px solid var(--blauw);padding:.8rem;border-radius:.4rem;font-size:.85rem;line-height:1.6}
+code{background:var(--bg);padding:.1em .3em;border-radius:.3em;overflow-wrap:anywhere}
+.nu{background:#ffe08a;color:#1d2733;border-radius:.3rem}.nu a,.nu code{color:#1d2733;background:none}
+#melding{flex-basis:100%;margin:0;font-size:.8rem}#melding:empty{display:none}
+@media(max-width:760px){.vak{grid-template-columns:1fr}article{padding:.6rem 1rem 1.5rem}nav{display:none}nav.uit{display:block}}
+@media(min-width:761px){#menuknop{display:none}}
+</style></head><body>
+<div class="balk"><button id="menuknop" aria-expanded="false">☰ Menu</button><button id="lees">🔊 Lees voor</button><button id="traag">🐢 Langzaam</button><button id="klein" aria-label="Letters kleiner">A−</button><button id="groot" aria-label="Letters groter">A+</button><button id="kleur">🌙 Donker</button><p id="melding" role="status"></p></div>
+<div class="vak"><nav aria-label="Menu"><!--MENU--></nav><main><!--INHOUD--></main></div>
+<script>
+const $=i=>document.getElementById(i),root=document.documentElement,nav=document.querySelector("nav");
+const tijden=/*TIJDEN*/{};
+let maat=20,delen=[],open,traag=false;const geluid=new Audio();geluid.preload="none";
+function wis(){document.querySelectorAll(".nu").forEach(e=>e.classList.remove("nu"))}
+function knop(){$("lees").textContent=geluid.paused?"🔊 Lees voor":"⏸ Pauze"}
+function toon(){geluid.pause();wis();$("melding").textContent="";const id=location.hash.slice(1);const a=[...document.querySelectorAll("article")];open=a.find(x=>x.dataset.pagina===id)||a[0];
+a.forEach(x=>x.classList.toggle("open",x===open));nav.querySelectorAll("a").forEach(l=>l.classList.toggle("hier",l.getAttribute("href")==="#"+open.dataset.pagina));
+delen=[...open.querySelectorAll("h1,h2,h3,p,li,pre")];geluid.src="geluid/"+open.dataset.pagina+".mp3";knop();
+nav.classList.remove("uit");$("menuknop").setAttribute("aria-expanded","false");scrollTo(0,0)}
+$("lees").onclick=()=>{if(!geluid.paused){geluid.pause();return}$("melding").textContent="";geluid.playbackRate=traag?.8:1;
+geluid.play().catch(e=>{if(e.name!=="AbortError")$("melding").textContent="Het geluid start niet. Staat de map geluid naast index.html?"})};
+$("traag").onclick=()=>{traag=!traag;geluid.playbackRate=traag?.8:1;$("traag").textContent=traag?"🐇 Gewoon":"🐢 Langzaam"};
+geluid.onplay=geluid.onpause=knop;geluid.onended=()=>{wis();knop()};
+geluid.ontimeupdate=()=>{const t=tijden[open.dataset.pagina]||[];let i=-1;while(i+1<t.length&&t[i+1]<=geluid.currentTime+.05)i++;
+const e=delen[i];if(geluid.paused||!e||e.classList.contains("nu"))return;wis();e.classList.add("nu");e.scrollIntoView({block:"center"})};
+$("groot").onclick=()=>root.style.setProperty("--maat",(maat=Math.min(34,maat+2))+"px");
+$("klein").onclick=()=>root.style.setProperty("--maat",(maat=Math.max(16,maat-2))+"px");
+$("kleur").onclick=()=>{$("kleur").textContent=root.classList.toggle("donker")?"☀️ Licht":"🌙 Donker"};
+$("menuknop").onclick=()=>$("menuknop").setAttribute("aria-expanded",nav.classList.toggle("uit"));
+addEventListener("hashchange",toon);toon();
+</script></body></html>
