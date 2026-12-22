@@ -32,6 +32,15 @@ Hier staat wat we deden, wat werkt en wat niet lukte.
 - 🟡 📱 [Oude telefoon met Kali Linux](projecten/telefoon-root.md)
 - 🔴 📷 [Camera zonder cloud](projecten/camera-zonder-cloud.md)
 
+## ⚠️ Alles is op eigen risico
+
+- Je doet alles **helemaal op eigen risico**.
+- Gaat er iets **kapot**? Lukt iets **niet**? Loopt iets **vast**? Of raak je gegevens **kwijt**? Dan ben ik daar **niet verantwoordelijk** voor.
+- Ik geef **geen garantie** dat iets bij jou ook werkt.
+- Er kunnen **fouten** in de uitleg staan.
+- Twijfel je? **Doe het dan niet**, of vraag hulp aan iemand die er verstand van heeft.
+- Ik geef **geen persoonlijke hulp**.
+
 ## 🛟 Eerst dit lezen
 
 - [Veilig en gratis blijven](uitleg/veilig-en-gratis.md)

@@ -38,3 +38,7 @@ De diepere teksten vertalen. Dat zijn er nog heel veel.
 
 Gebruik Bruce alleen op je **eigen** apparaten.
 Bruce heeft de licentie AGPL-3.0. Deel je een aangepaste versie? Dan moet je ook de code delen.
+
+## ⚠️ Op eigen risico
+
+Gaat er iets kapot, lukt iets niet of loopt iets vast? Dan ben ik **niet verantwoordelijk**. Je doet dit **helemaal op eigen risico**.

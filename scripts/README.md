@@ -39,3 +39,7 @@ python3 lampen.py
 
 In `~/.config/echo-assistent/ha_token`. Dat is **buiten** deze map.
 Zo komt hij niet per ongeluk op GitHub.
+
+## ⚠️ Op eigen risico
+
+Gaat er iets kapot, lukt iets niet of loopt iets vast? Dan ben ik **niet verantwoordelijk**. Je doet dit **helemaal op eigen risico**.

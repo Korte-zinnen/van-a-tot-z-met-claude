@@ -33,3 +33,7 @@ Een antwoord duurde ongeveer **3,5 seconde**.
 ## 🕵️ Let op
 
 Hier gaat je **stem** wel naar internet, naar Groq.
+
+## ⚠️ Op eigen risico
+
+Gaat er iets kapot, lukt iets niet of loopt iets vast? Dan ben ik **niet verantwoordelijk**. Je doet dit **helemaal op eigen risico**.

@@ -27,3 +27,7 @@ Je kiest zelf welk programma start:
 ## ⚖️ Let op
 
 Gebruik dit alleen op je **eigen** netwerk en apparaten.
+
+## ⚠️ Op eigen risico
+
+Gaat er iets kapot, lukt iets niet of loopt iets vast? Dan ben ik **niet verantwoordelijk**. Je doet dit **helemaal op eigen risico**.

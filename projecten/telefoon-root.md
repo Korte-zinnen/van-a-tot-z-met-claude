@@ -23,3 +23,7 @@ Daarna kwamen de apps van **NetHunter**.
 ## ⚖️ Let op
 
 Test alleen je **eigen** apparaten.
+
+## ⚠️ Op eigen risico
+
+Gaat er iets kapot, lukt iets niet of loopt iets vast? Dan ben ik **niet verantwoordelijk**. Je doet dit **helemaal op eigen risico**.

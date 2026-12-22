@@ -27,3 +27,7 @@ Een zelfgebouwd apparaatje met een klein scherm en een joystick.
 ```
 nice -n 19 ionice -c3 pio run
 ```
+
+## ⚠️ Op eigen risico
+
+Gaat er iets kapot, lukt iets niet of loopt iets vast? Dan ben ik **niet verantwoordelijk**. Je doet dit **helemaal op eigen risico**.

@@ -33,3 +33,9 @@ Vraag bij elke dienst:
 Sommige programma's hier kunnen draadloze signalen testen.
 Gebruik ze alleen op apparaten die **van jou** zijn, of als je **toestemming** hebt.
 Anders kan het strafbaar zijn.
+
+## ⚠️ Op eigen risico
+
+Je doet alles **helemaal op eigen risico**.
+Gaat er iets kapot, lukt iets niet of loopt iets vast? Dan is de maker van deze pagina **niet verantwoordelijk**.
+Flashen en rooten kan een apparaat voorgoed kapotmaken.

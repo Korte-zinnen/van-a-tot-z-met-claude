@@ -29,3 +29,7 @@ Bij een keuzelijst moest `.state` worden vervangen door `.current_option().str()
 
 - Praten testen
 - Italiaanse teksten vertalen naar het Nederlands
+
+## ⚠️ Op eigen risico
+
+Gaat er iets kapot, lukt iets niet of loopt iets vast? Dan ben ik **niet verantwoordelijk**. Je doet dit **helemaal op eigen risico**.

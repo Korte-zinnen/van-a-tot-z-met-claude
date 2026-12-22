@@ -36,3 +36,7 @@ Je hebt geen internet en geen simkaart nodig.
 ## ⏳ Dit moet nog
 
 De lampjes en de temperatuurmeter testen.
+
+## ⚠️ Op eigen risico
+
+Gaat er iets kapot, lukt iets niet of loopt iets vast? Dan ben ik **niet verantwoordelijk**. Je doet dit **helemaal op eigen risico**.

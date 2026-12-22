@@ -105,3 +105,7 @@ Kun je iets niet opzoeken? Zeg dat dan. Verzin nooit iets.
 ## 🧰 Scripts
 
 In de map `scripts` staan drie kleine hulpjes. Lees [de uitleg](../scripts/README.md).
+
+## ⚠️ Op eigen risico
+
+Gaat er iets kapot, lukt iets niet of loopt iets vast? Dan ben ik **niet verantwoordelijk**. Je doet dit **helemaal op eigen risico**.

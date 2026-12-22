@@ -16,3 +16,7 @@ Een CloudEdge-camera bekijken **zonder** de app en **zonder** internet.
 
 Koop je een nieuwe camera? Kijk dan **eerst** of hij werkt zonder cloud.
 Zoek op het woord **RTSP** of **ONVIF**.
+
+## ⚠️ Op eigen risico
+
+Gaat er iets kapot, lukt iets niet of loopt iets vast? Dan ben ik **niet verantwoordelijk**. Je doet dit **helemaal op eigen risico**.
